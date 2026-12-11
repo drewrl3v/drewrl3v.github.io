@@ -1,81 +1,211 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="google-site-verification" content="4hQbnoeoSh1b2xwF8GITZKnhzkOHp_RbVMXHrCO2qeQ" />
-
-
-<title>
-    Welcome
-</title>
-
-<style>
-body {
-    font-family: 'Verdana', sans-serif;
-    background-image:linear-gradient(rgba(255, 255, 255, 0.778), rgba(255, 156, 57, 0.382));
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-} 
-
-.rainbow-text {
-    font-family: Arial Black, Gadget, sans-serif;
-    text-align: center;
-    font-weight: bold;
-    font-size: 32px;
-    text-shadow: #A3A3A3 1px 1px 0px;
-}
-.rainbow-text .block-line > span {
-    display: inline-block;
-}
-
-</style>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Home | Andrew Lizarraga</title>
+  <link rel="stylesheet" href="./style.css">
+  <meta name="google-site-verification" content="4hQbnoeoSh1b2xwF8GITZKnhzkOHp_RbVMXHrCO2qeQ">
+  
+  <style>
+    /* Homepage-only display. Uses the shared fuchsia palette in style.css. */
+    .telemetry { padding: 0; overflow: hidden; }
+    .telemetry::after { z-index: 1; }
+    .telemetry-top {
+      display: flex; flex-wrap: wrap; align-items: center; gap: .8rem;
+      padding: .8rem 1.1rem; background: var(--surface-alt);
+      border-bottom: 1px solid var(--line);
+      font: .72rem var(--mono); letter-spacing: .07em;
+    }
+    .telemetry-top h2 { margin: 0; font: 700 .76rem var(--mono); color: var(--accent-soft); }
+    .telemetry-top .live { margin-left: auto; color: var(--muted); }
+    .telemetry-top .live::before {
+      content: ""; display: inline-block; width: .45em; height: .45em;
+      margin-right: .6em; background: var(--accent); vertical-align: .12em;
+    }
+    .motion-toggle { margin: .8rem 0 .8rem 1.1rem; accent-color: var(--accent); }
+    .motion-label { color: var(--muted); font: .73rem var(--mono); cursor: pointer; }
+    .telemetry-display { display: grid; grid-template-columns: 1.65fr 1fr; gap: 0; }
+    .signal-field {
+      min-width: 0; display: grid; align-content: center; position: relative;
+      padding: .5rem 1rem 1rem;
+      background: repeating-linear-gradient(0deg, transparent 0 19px, #f65bd908 19px 20px);
+      border-right: 1px solid var(--line);
+    }
+    .signal-field svg { display: block; width: 100%; height: auto; max-height: 260px; }
+    .hud-label { fill: var(--muted); font-family: var(--mono); font-size: 9px; letter-spacing: .8px; }
+    .hud-accent { fill: var(--accent); }
+    .hud-grid { stroke: var(--line); fill: none; }
+    .hud-outline { stroke: var(--accent); fill: none; }
+    .hud-sweep {
+      transform-box: view-box; transform-origin: 50% 50%;
+      animation: hud-orbit 10s linear infinite;
+    }
+    .hud-dash { animation: hud-flow 4s linear infinite; }
+    .hud-pulse { animation: hud-pulse 3s ease-in-out infinite; }
+    .hud-pulse:nth-child(2) { animation-delay: -1.1s; }
+    .hud-pulse:nth-child(3) { animation-delay: -2s; }
+    .telemetry-caption {
+      display: flex; justify-content: space-between; gap: .8rem;
+      padding: .5rem 0 0; color: var(--muted); font: .63rem var(--mono);
+      text-transform: uppercase;
+    }
+    .archive-readout { min-width: 0; padding: .5rem 1.1rem 1.15rem; }
+    .readout-title { margin: 0; padding-bottom: .6rem; color: var(--accent-soft); font: 700 .72rem var(--mono); letter-spacing: .08em; }
+    .readout-link {
+      display: grid; grid-template-columns: 3rem 1fr auto;
+      align-items: center; gap: .6rem; padding: .55rem 0;
+      border-top: 1px solid var(--line); color: var(--text); text-decoration: none;
+    }
+    .readout-link:hover { color: var(--accent-soft); }
+    .readout-value { font: 700 1.55rem/1 var(--mono); color: var(--accent); }
+    .readout-name { font: .78rem var(--mono); }
+    .readout-arrow { color: var(--accent); }
+    .wave-panel { margin-top: .7rem; padding: .55rem .65rem .3rem; border: 1px solid var(--line); background: var(--bg); }
+    .wave-panel svg { display: block; width: 100%; height: 42px; }
+    .wave-panel span { color: var(--muted); font: .61rem var(--mono); letter-spacing: .06em; }
+    .wave-trace { animation: hud-flow 3s linear infinite; }
+    .motion-toggle:checked ~ .telemetry-display * { animation-play-state: paused !important; }
+    @keyframes hud-orbit { to { transform: rotate(360deg); } }
+    @keyframes hud-flow { to { stroke-dashoffset: -60; } }
+    @keyframes hud-pulse { 0%,100% { opacity: .35; } 50% { opacity: .95; } }
+    @media (max-width: 650px) {
+      .telemetry-display { grid-template-columns: 1fr; }
+      .signal-field { border-right: 0; border-bottom: 1px solid var(--line); }
+      .telemetry-top .live { margin-left: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .telemetry-display * { animation: none !important; }
+      .motion-toggle, .motion-label { display: none; }
+    }
+  </style>
+</head>
 <body>
-
-    <h5>
-        <a style="color:#6f5a96" href="./index.html"      > Home</a> | 
-        <a style="color:#6f5a96" href="./01-research.html"> Research</a> |
-        <a style="color:#6f5a96" href="./02-teaching.html"> Teaching</a> |
-        <a style="color:#6f5a96" href="./03-puzzles.html" > Puzzles</a> |
-        <a style="color:#6f5a96" href="./04-blog.html" > Blog</a> |
-    </h5>
-
-    <h2>
-        Andrew Lizarraga
-    </h2>
-
-    <div>
-
-
-      <!--<h4>Current Work:</h4>
-      <p>
-      </p>
-      -->
-
-      <h4>Background and Prior Work:</h4>
-      <p>
-        ◆ Johnson & Johnson<br>
-        ◆ UCLA Astrophysics Data Lab<br>
-        ◆ UCLA Statistics and Data Science<br>
-        ◆ UCLA Brain Mapping Center<br>
-        ◆ NSF GRFP Fellow<br>
-      </p>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="./index.html"><span class="mark" aria-hidden="true">AL</span><span>ANDREW LIZARRAGA<small>PERSONAL ARCHIVE / UCLA</small></span></a>
+      <div class="header-code" aria-hidden="true"><span class="signal"></span> PERSONAL SITE <span class="stripe"></span></div>
     </div>
-
-<h4>Social: 
-◆ <a style="color:#0000ff" href="https://github.com/drewrl3v">GitHub</a>
-◆ <a style="color:#0000ff" href="https://scholar.google.com/citations?user=KUDS8uwAAAAJ&hl=en">Google Scholar</a></h4>
-
-<h4>My Free Probability Puzzles Book</h4>
-
-<a href="./book/probability_puzzlin.pdf" title="Download: Probability Puzzlin">
-  <img src="./book/cover-0.png" alt="Cover of Probability Puzzlin"
-       style="width:250px; border:1px solid #ccc; box-shadow: 2px 2px 6px rgba(0,0,0,0.2);">
-</a>
-
-
-
-
-
+    <nav class="navigation" aria-label="Main navigation">
+      <a href="./index.html" aria-current="page"><span class="nav-number">00</span>Home</a>
+      <a href="./01-research.html"><span class="nav-number">01</span>Research</a>
+      <a href="./02-teaching.html"><span class="nav-number">02</span>Teaching</a>
+      <a href="./03-puzzles.html"><span class="nav-number">03</span>Puzzles</a>
+      <a href="./04-blog.html"><span class="nav-number">04</span>Blog</a>
+    </nav>
+  </header>
+  <main id="main" class="workspace">
+    <header class="page-heading">
+      <p class="eyebrow"><span>FILE 00</span> / PROFILE</p>
+      <h1>Andrew Lizarraga</h1>
+      <div class="heading-rule" aria-hidden="true"><span></span></div>
+    </header>
+    <section class="panel telemetry" aria-labelledby="telemetry-heading">
+      <header class="telemetry-top">
+        <h2 id="telemetry-heading">AL // ARCHIVE INTERFACE</h2>
+        <span class="live">DISPLAY / SIMULATION</span>
+      </header>
+      <input class="motion-toggle" type="checkbox" id="pause-motion">
+      <label class="motion-label" for="pause-motion">Pause motion</label>
+      <div class="telemetry-display">
+        <div class="signal-field" aria-hidden="true">
+          <svg viewBox="0 0 560 240" xmlns="http://www.w3.org/2000/svg">
+            <!-- Technical frame and coordinate grid -->
+            <path class="hud-grid" d="M16 33V12H95 M465 12H544V33 M16 207V228H95 M465 228H544V207 M0 120H560 M280 0V240" stroke-dasharray="3 5"/>
+            <path class="hud-outline" d="M16 33V12H95 M465 12H544V33 M16 207V228H95 M465 228H544V207" stroke-width="1.6"/>
+            <g class="hud-grid" stroke-width=".8">
+              <circle cx="280" cy="120" r="103"/>
+              <circle cx="280" cy="120" r="87" stroke-dasharray="2 7"/>
+              <circle cx="280" cy="120" r="52"/>
+              <path d="M280 17V223 M177 120H383 M207 47L353 193 M353 47L207 193"/>
+              <polygon points="280,37 352,78 352,162 280,203 208,162 208,78"/>
+            </g>
+            <!-- Original hexagonal field, with moving scan and pulsing nodes -->
+            <g class="hud-outline" stroke-width="1.3">
+              <polygon points="280,52 339,86 339,154 280,188 221,154 221,86" opacity=".8"/>
+              <polygon points="280,79 315,99 315,141 280,161 245,141 245,99" stroke-width="1.7"/>
+              <path class="hud-dash" d="M280 29L359 75V165L280 211L201 165V75Z" stroke-dasharray="16 14" stroke-width="2"/>
+              <path d="M280 54V79 M339 86L315 99 M339 154L315 141 M280 188V161 M221 154L245 141 M221 86L245 99" opacity=".5"/>
+            </g>
+            <g class="hud-sweep">
+              <path d="M280 120L280 28A92 92 0 0 1 345 55Z" fill="var(--accent)" opacity=".11"/>
+              <path class="hud-outline" d="M280 120L345 55" stroke-width="1.5" opacity=".9"/>
+              <circle cx="345" cy="55" r="3" fill="var(--accent)"/>
+            </g>
+            <g fill="var(--accent)">
+              <circle class="hud-pulse" cx="280" cy="52" r="4"/>
+              <circle class="hud-pulse" cx="339" cy="154" r="4"/>
+              <circle class="hud-pulse" cx="221" cy="154" r="4"/>
+            </g>
+            <polygon points="280,97 300,108 300,132 280,143 260,132 260,108" fill="var(--surface-alt)" stroke="var(--accent)"/>
+            <text x="280" y="124" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="var(--accent-soft)">AL</text>
+            <g class="hud-outline" stroke-width="1" opacity=".7">
+              <path d="M183 85H130L104 59H31 M377 155H430L456 181H529"/>
+              <path d="M31 68H88 M472 190H529"/>
+            </g>
+            <g class="hud-label">
+              <text x="31" y="49" class="hud-accent">FIELD / 00</text>
+              <text x="31" y="85">ARCHIVE</text>
+              <text x="31" y="98">INFORMATION</text>
+              <text x="529" y="171" text-anchor="end" class="hud-accent">AL.SYS</text>
+              <text x="529" y="205" text-anchor="end">MOTION STUDY</text>
+              <text x="31" y="214">X — Y</text>
+              <text x="529" y="25" text-anchor="end">PROFILE / 00</text>
+            </g>
+          </svg>
+          <div class="telemetry-caption"><span>01 / Geometric signal field</span><span>Fuchsia protocol</span></div>
+        </div>
+        <div class="archive-readout">
+          <h3 class="readout-title">ARCHIVE DIRECTORY</h3>
+          <a class="readout-link" href="./01-research.html">
+            <span class="readout-value">⧜</span><span class="readout-name">Research records</span><span class="readout-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="readout-link" href="./03-puzzles.html">
+            <span class="readout-value">∞</span><span class="readout-name">Puzzle entries</span><span class="readout-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="readout-link" href="./04-blog.html">
+            <span class="readout-value">⧝</span><span class="readout-name">Blog articles</span><span class="readout-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="wave-panel" aria-hidden="true">
+            <span>02 / PHASE TRACE · SIMULATED</span>
+            <svg viewBox="0 0 300 42" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0 21H300 M0 7H300 M0 35H300" class="hud-grid" stroke-width=".7" stroke-dasharray="3 4"/>
+              <path d="M0 21 Q15 -4 30 21T60 21T90 21T120 21T150 21T180 21T210 21T240 21T270 21T300 21" class="hud-outline" opacity=".3"/>
+              <path d="M0 21 Q15 -4 30 21T60 21T90 21T120 21T150 21T180 21T210 21T240 21T270 21T300 21" class="hud-outline wave-trace" stroke-width="1.7" stroke-dasharray="22 8"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="home-grid">
+      <section class="panel profile-panel">
+        <h2 class="panel-title">Background and prior work</h2>
+        <ul class="record-list">
+          <li><span>01</span>Johnson &amp; Johnson</li>
+          <li><span>02</span>UCLA Astrophysics Data Lab</li>
+          <li><span>03</span>UCLA Statistics and Data Science</li>
+          <li><span>04</span>UCLA Brain Mapping Center</li>
+          <li><span>05</span>NSF GRFP Fellow</li>
+        </ul>
+        <h3 class="subheading">External links</h3>
+        <div class="actions">
+          <a class="action" href="https://github.com/drewrl3v">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="action" href="https://scholar.google.com/citations?user=KUDS8uwAAAAJ&amp;hl=en">Google Scholar <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section class="panel book-panel">
+        <h2 class="panel-title">Free publication</h2>
+        <a class="book-cover" href="./book/probability_puzzlin.pdf" title="Download Probability Puzzlin">
+          <img src="./book/cover-0.png" alt="Cover of Probability Puzzlin" width="250">
+        </a>
+        <h3>Probability Puzzlin</h3>
+        <p class="muted">My free probability puzzles book.</p>
+        <a class="action" href="./book/probability_puzzlin.pdf">Read PDF <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><span>ANDREW LIZARRAGA / PERSONAL ARCHIVE</span><span>SECTION 00 // END OF RECORD</span></footer>
 </body>
+</html>

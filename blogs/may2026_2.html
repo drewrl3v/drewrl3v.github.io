@@ -1,58 +1,54 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-
-<title>
-    Blog
-</title>
-
-<style>
-body {
-    font-family: 'Verdana', sans-serif;
-}
-</style>
-
-
-<script type="text/javascript" id="MathJax-script" async
-    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
-</script>
-
-</head>
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-
-<body>
-
-    <h5>
-        <a style="color:#6f5a96" href="../index.html"      > Home</a> | 
-        <a style="color:#6f5a96" href="../01-research.html"> Research</a> |
-        <a style="color:#6f5a96" href="../02-teaching.html"> Teaching</a> |
-        <a style="color:#6f5a96" href="../03-puzzles.html" > Puzzles</a> |
-        <a style="color:#6f5a96" href="../04-blog.html" > Blog</a> |
-    </h5>
-
-
-<div style="max-width: 870px;"> <!-- 600 -->
-
-<section class="blog-post">
-    <h4>LeetCode Difficulty, Ramblings, and All That</h4>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>LeetCode Difficulty, Ramblings, and All That | Andrew Lizarraga</title>
+  <link rel="stylesheet" href="../style.css">
   
-    <p>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>addEventListener("DOMContentLoaded", () => window.hljs?.highlightAll());</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">AL</span><span>ANDREW LIZARRAGA<small>PERSONAL ARCHIVE / UCLA</small></span></a>
+      <div class="header-code" aria-hidden="true"><span class="signal"></span> PERSONAL SITE <span class="stripe"></span></div>
+    </div>
+    <nav class="navigation" aria-label="Main navigation">
+      <a href="../index.html"><span class="nav-number">00</span>Home</a>
+      <a href="../01-research.html"><span class="nav-number">01</span>Research</a>
+      <a href="../02-teaching.html"><span class="nav-number">02</span>Teaching</a>
+      <a href="../03-puzzles.html"><span class="nav-number">03</span>Puzzles</a>
+      <a href="../04-blog.html" aria-current="location"><span class="nav-number">04</span>Blog</a>
+    </nav>
+  </header>
+  <main id="main" class="reading">
+    <header class="page-heading">
+      <p class="eyebrow"><span>FILE 04</span> / BLOG / ARTICLE</p>
+      <h1>LeetCode Difficulty, Ramblings, and All That</h1>
+      <div class="heading-rule" aria-hidden="true"><span></span></div>
+    </header>
+    <a class="back-link" href="../04-blog.html">← All articles</a>
+    <article class="panel blog-post"><p>
     It's about time I get a job in the industry or form a startup ... Let's try industry first!
     I've had very mixed results when applying to jobs and internships, here is the order in terms of 
     what was most common (top of list is most likely to happen, towards the bottom means least likely):
     </p>
 
-    <div style="max-width: 870px;">
-    <p style="background-color: rgb( 243, 243, 243 ); ">
+    <div>
+    <p class="callout">
     <em>
     1. Don't get the first screener call.
-    <br/><br/>
+    <br><br>
     2. Get a screener call, but I don't pass the technical interview(s).
-    <br/><br/>
+    <br><br>
     3. I pass the technical interview(s), but don't get the offer.
-    <br/><br/>
+    <br><br>
     4. I get the offer.
     </em>
     </p>
@@ -86,11 +82,11 @@ body {
     Again, there are excuses and I'll address the two most common ones I come across when I've spoken to hiring managers:
     </p>
 
-    <div style="max-width: 870px;">
-    <p style="background-color: rgb( 243, 243, 243 ); ">
+    <div>
+    <p class="callout">
     <em>
     1. We can't have a control group and just hire people who failed the interview process to see if they would perform well anyway.
-    <br/><br/>
+    <br><br>
 
     2. When we reject someone we can't know if they would have done well at the company if we had instead hired them.
     </em>
@@ -122,46 +118,46 @@ body {
     correct about that statement. If you've done these LeetCode-style interviews, I want you to have a crack at one of my hand-crafted coding problems.
     When attempting to solve it I want you to ask yourself a few questions:
 
-    <div style="max-width: 870px;">
-    <p style="background-color: rgb( 243, 243, 243 ); ">
+    <div>
+    <p class="callout">
     <em>
     1. Is this a good question?
-    <br/><br/>
+    <br><br>
     
     2. If someone got this question correct, what can we say about this person? For example, do I know what job they applied to? Do I think they've 
     seen the question before? Does solving this question mean they "know how to program"? If they can't solve this question then what?
-    <br/><br/>
+    <br><br>
     </em>
     </p>
     </div>
 
-    <div style="max-width: 870px;">
-    <p style="background-color: rgb( 195, 182, 220 ); ">
+    <div>
+    <p class="callout">
     <em>
 
     Problem: Given a sequence of Heads and Tails, denoted H and T respectively, write an algorithm with O(n) space and time complexity 
     that determines the average number of flips needed to keep flipping a fair coin until that sequence appears.
-    <br/><br/>
+    <br><br>
 
     Example inputs and outputs:
-    <br/><br/>
+    <br><br>
 
     The average number of flips until we see H is 2.
-    <br/><br/>
+    <br><br>
     The average number of flips until we see HT is 4.
-    <br/><br/>
+    <br><br>
     The average number of flips until we see HTHT is 20.
-    <br/><br/>
+    <br><br>
     The average number of flips until we see TT is 6.
-    <br/><br/>
+    <br><br>
     The average number of flips until we see TH is 4.
-    <br/><br/>
+    <br><br>
     </em>
     </p>
     </div>
 
     <p>
-    If you'd like to answer, you can fill the Google form <a style="color:#0000ff" href="https://docs.google.com/forms/d/e/1FAIpQLSdGBb2MB1tA1wKiHL0GO1m9hcWqkAu730W2Pu30fc1y3vlVuw/viewform"> here</a>.
+    If you'd like to answer, you can fill the Google form <a href="https://docs.google.com/forms/d/e/1FAIpQLSdGBb2MB1tA1wKiHL0GO1m9hcWqkAu730W2Pu30fc1y3vlVuw/viewform"> here</a>.
     So far it's (0% Easy, 40% Medium, 60% Hard).
     </p>
 
@@ -175,7 +171,7 @@ body {
     If you can't solve this problem what can I deduce about you? The major issue with this problem is that I can't actually gain any 
     information about a potential candidate solving this problem other than whether they've seen the trick or they haven't. I posit that problems 
     like these, while fun in your free time, make for terrible interview experiences. (As an interesting sidenote, I came across a paper
-    that adds to the idea of Mutual Information <a style="color:#0000ff" href="https://arxiv.org/abs/2002.10689"> here</a>. 
+    that adds to the idea of Mutual Information <a href="https://arxiv.org/abs/2002.10689"> here</a>. 
     But to summarize one of its main points: if I have data and I have an 
     encrypted form of the data, then they possess high mutual information; however, if you don't know this ahead of time and don't have the
     key, then as a function of the amount of computation you would need to put in in order to discover that the encrypted data is in fact identical,
@@ -192,17 +188,17 @@ body {
     </p>
 
 
-    <div style="max-width: 870px;">
-    <p style="background-color: rgb( 195, 182, 220 ); ">
+    <div>
+    <p class="callout">
     <em>
     Suspect Problems (Metrics taken on 05/24/2026)
 
-    <br/><br/>
-    53. Maximum Subarray                 --> (Medium | Accepted 6,143,491/11.5M | Acceptance Rate 53.3%)
-    <br/><br/>
-    121. Best Time to Buy and Sell Stock --> (Easy   | Accepted 8,021,437/14.1M | Acceptance Rate 56.8%)
-    <br/><br/>
-    2321. Maximum Score Of Spliced Array --> (Hard   | Accepted 24,248/41.5K    | Acceptance Rate 58.5%)
+    <br><br>
+    53. Maximum Subarray                 --&gt; (Medium | Accepted 6,143,491/11.5M | Acceptance Rate 53.3%)
+    <br><br>
+    121. Best Time to Buy and Sell Stock --&gt; (Easy   | Accepted 8,021,437/14.1M | Acceptance Rate 56.8%)
+    <br><br>
+    2321. Maximum Score Of Spliced Array --&gt; (Hard   | Accepted 24,248/41.5K    | Acceptance Rate 58.5%)
     </em>
     </p>
     </div>
@@ -227,16 +223,16 @@ body {
 
 
     <p>
-    Okay, let's see the equivalence of the problems from the optimization perspective.</br></br>
+    Okay, let's see the equivalence of the problems from the optimization perspective.
 
-    <div style="max-width: 870px;">
-    <p style="background-color: rgb( 243, 243, 243 ); ">
+    </p><div>
+    <p class="callout">
     <em>
-    53. Maximum Sum Subarray</br></br>
+    53. Maximum Sum Subarray
 
     Given an array of integers <code>nums</code>, find the contiguous subarray with maximum
     sum.
-    <br/><br/>
+    <br><br>
     </em>
     </p>
     </div>
@@ -246,7 +242,7 @@ body {
 
     A common trick when optimizing over an array (or areas and volumes) that maintain order is to
     use a cumulative function (i.e. a prefix sum). So for example, if we let \(S_i, S_j\) be
-    prefix sums up to (and including) the i-th and j-th element of nums, notice that if \(i < j\), then
+    prefix sums up to (and including) the i-th and j-th element of nums, notice that if \(i &lt; j\), then
     the contiguous sum of the subarray is simply \(S_j - S_i\).
 
 
@@ -256,7 +252,7 @@ body {
     \(S[j] - S[i]\). We may view this problem as the following optimization problem:
 
     $$
-    \max_{0 \leq i < j \leq n} S_j - S_i
+    \max_{0 \leq i &lt; j \leq n} S_j - S_i
     $$
 
     Now let's conceptually think about what makes a sum larger or smaller.
@@ -282,29 +278,29 @@ body {
 
 
     $$
-    \max_{0 \leq j \leq n} \left(S_j - \min_{0 \leq i < j} S_i\right)
+    \max_{0 \leq j \leq n} \left(S_j - \min_{0 \leq i &lt; j} S_i\right)
     $$
 
 
     Now, let's see why this is equivalent to:
 
 
-    </p>
+    
 
 
     <p>
 
-    <div style="max-width: 870px;">
-    <p style="background-color: rgb( 243, 243, 243 ); ">
+    </p><div>
+    <p class="callout">
     <em>
-    121. Best Time to Buy and Sell Stock </br></br>
+    121. Best Time to Buy and Sell Stock 
 
     You are given an integer array <code>prices</code> where <code>prices[i]</code> is the price 
     of a given stock on the i-th day.
 
     Return the maximum profit you can achieve from buying a stock on one day and 
     then selling it on a different day.
-    <br/><br/>
+    <br><br>
     </em>
     </p>
     </div>
@@ -313,19 +309,19 @@ body {
     We are trying to maximize profit, which means buying low and selling high — formally:
 
     $$
-    \max_{0 \leq i < j \leq n} P_j - P_i
+    \max_{0 \leq i &lt; j \leq n} P_j - P_i
     $$
 
     By the same separation-of-variables argument as before, this is identically:
 
     $$
-    \max_{0 \leq j \leq n} \left(P_j - \min_{0 \leq i < j} P_i\right)
+    \max_{0 \leq j \leq n} \left(P_j - \min_{0 \leq i &lt; j} P_i\right)
     $$
 
     Wait a minute — this is exactly the same formulation as the previous problem, with \(P\) playing the role of \(S\)!
     But hold on, are these problems only superficially equivalent? In problem 53, \(S\) was a prefix sum of some
     underlying array, whereas here \(P\) is given to us directly. Does the extra layer of indirection make problem 53 harder?
-    <br/><br/>
+    <br><br>
 
     It turns out the equivalence runs even deeper than the optimization formulation. Consider forming a new array \(D\)
     of day-over-day price differences, where \(D_i = P_i - P_{i-1}\). Then notice that the profit from buying on day \(i\)
@@ -339,14 +335,14 @@ body {
     pairs is literally the Maximum Subarray problem applied to the differences array \(D\) — and \(D\) plays exactly the role
     that <code>nums</code> played in problem 53, with \(S\) being its prefix sum. The two problems are not just notationally
     equivalent at the optimization level; they are structurally identical.
-    </p>
+    
 
 
 
-    <div style="max-width: 870px;">
-    <p style="background-color: rgb( 243, 243, 243 ); ">
+    <div>
+    <p class="callout">
     <em>
-    2321. Maximum Score Of Spliced Array</br></br>
+    2321. Maximum Score Of Spliced Array
 
     You are given two integer arrays <code>nums1</code> and <code>nums2</code>, both of length <code>n</code>. You can 
     choose two integers <code>left</code> and <code>right</code> where <code>0 &lt;= left &lt;= right &lt; n</code> and swap the 
@@ -354,7 +350,7 @@ body {
     to apply the mentioned operation once or not do anything. The score of the arrays 
     is the maximum of <code>sum(nums1)</code> and <code>sum(nums2)</code>.
 
-    <br/><br/>
+    <br><br>
     </em>
     </p>
     </div>
@@ -395,12 +391,12 @@ body {
     <p>
     I didn't provide the optimal \(O(n)\) solution, but note that all these problems can be solved by Kadane's algorithm (originally found by trying 
     to determine statistical estimators of images interestingly enough, it's unfortunate that none of the problems mention or emphazise this 
-    <a style="color:#0000ff" href="https://en.wikipedia.org/wiki/Maximum_subarray_problem#History"> history</a>).
+    <a href="https://en.wikipedia.org/wiki/Maximum_subarray_problem#History"> history</a>).
     But my point being that the coin problem presented earlier is difficult because you likely didn't see or know about the trick and on top of that I took this trick 
     and made its presentation mysterious and opaque in the form of a coding problem. Similarly these Maximum Subarray problems can only be solved 
     efficiently if you are aware of things like Kadane's algorithm followed by being able to see through their obfuscated presentation. In this sense 
     it's much closer to an encypted puzzle where you need to crack the code with apriori knowledge and being able to pattern match the problem to things
-    you've seen before (also you should really check out the paper <a style="color:#0000ff" href="https://arxiv.org/abs/2002.10689"> here</a>. Or at least have an 
+    you've seen before (also you should really check out the paper <a href="https://arxiv.org/abs/2002.10689"> here</a>. Or at least have an 
     AI read my blog and that paper to give you a layman's explanaiton of what's going on and why it's related to what I'm dicussing here).
     </p>
 
@@ -418,10 +414,8 @@ body {
 
     <p>
     - Andrew
-    </p>
-
-
-
-</div>
-<script>hljs.highlightAll();</script>
+    </p></article>
+  </main>
+  <footer class="site-footer"><span>ANDREW LIZARRAGA / PERSONAL ARCHIVE</span><span>SECTION 04 // END OF RECORD</span></footer>
 </body>
+</html>

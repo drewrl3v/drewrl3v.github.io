@@ -1,44 +1,40 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-
-<title>
-    Blog
-</title>
-
-<style>
-body {
-    font-family: 'Verdana', sans-serif;
-}
-</style>
-
-
-<script type="text/javascript" id="MathJax-script" async
-    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
-</script>
-
-</head>
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-
-<body>
-
-    <h5>
-        <a style="color:#6f5a96" href="../index.html"      > Home</a> | 
-        <a style="color:#6f5a96" href="../01-research.html"> Research</a> |
-        <a style="color:#6f5a96" href="../02-teaching.html"> Teaching</a> |
-        <a style="color:#6f5a96" href="../03-puzzles.html" > Puzzles</a> |
-        <a style="color:#6f5a96" href="../04-blog.html" > Blog</a> |
-    </h5>
-
-
-<div style="max-width: 870px;"> <!-- 600 -->
-
-<section class="blog-post">
-    <h4>The Quest for Approximate \(\pi\):</h4>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>The Quest for Approximate \(\pi\) | Andrew Lizarraga</title>
+  <link rel="stylesheet" href="../style.css">
   
-    <p>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>addEventListener("DOMContentLoaded", () => window.hljs?.highlightAll());</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">AL</span><span>ANDREW LIZARRAGA<small>PERSONAL ARCHIVE / UCLA</small></span></a>
+      <div class="header-code" aria-hidden="true"><span class="signal"></span> PERSONAL SITE <span class="stripe"></span></div>
+    </div>
+    <nav class="navigation" aria-label="Main navigation">
+      <a href="../index.html"><span class="nav-number">00</span>Home</a>
+      <a href="../01-research.html"><span class="nav-number">01</span>Research</a>
+      <a href="../02-teaching.html"><span class="nav-number">02</span>Teaching</a>
+      <a href="../03-puzzles.html"><span class="nav-number">03</span>Puzzles</a>
+      <a href="../04-blog.html" aria-current="location"><span class="nav-number">04</span>Blog</a>
+    </nav>
+  </header>
+  <main id="main" class="reading">
+    <header class="page-heading">
+      <p class="eyebrow"><span>FILE 04</span> / BLOG / ARTICLE</p>
+      <h1>The Quest for Approximate \(\pi\)</h1>
+      <div class="heading-rule" aria-hidden="true"><span></span></div>
+    </header>
+    <a class="back-link" href="../04-blog.html">← All articles</a>
+    <article class="panel blog-post"><p>
       Readers should be familiar with some classic approaches to using monte carlo methods to estimate \(\pi\).
       However the typical textbook lesson only gives you a good estimate to 1 or 2 decimal points and our goal 
       here is to get accuracy upto 10 decimal places in a reasonable amount of time. Let the quest begin!
@@ -127,7 +123,7 @@ body {
 
     $$
     \sqrt{Var(\pi_N)} 
-    < 
+    &lt; 
     10^{-10}
     $$
 
@@ -135,21 +131,21 @@ body {
     \sqrt{
         \frac{16}{N}p(1-p)
     }
-    < 
+    &lt; 
     10^{-10}
     $$
 
     $$
     \frac{16}{N}p(1-p)
-    < 
+    &lt; 
     10^{-20}
     $$
 
     $$
-    16p(1-p) 10^{20} < N
+    16p(1-p) 10^{20} &lt; N
     $$
 
-    I hope it's obvious that the lower bound number of samples \(N > 2.7 \times 10^{20}\) is impractical. 
+    I hope it's obvious that the lower bound number of samples \(N &gt; 2.7 \times 10^{20}\) is impractical. 
     Also keep in mind that the standard deviaiton has a rate of roughly \(O(\frac{1}{\sqrt{N}})\). 
 
     One solution is determinging a sampling scheme that can imporve this rate. Quasi Monte Carlo 
@@ -166,8 +162,8 @@ body {
     def mc_pi(n):
         x1 = np.random.uniform(0,1,n)
         x2 = np.random.uniform(0,1,n)
-        #y = x1[np.sqrt(x1**2 + x2**2)<1] # The square root is redundant
-        y = x1[x1**2 + x2**2 < 1]
+        #y = x1[np.sqrt(x1**2 + x2**2)&lt;1] # The square root is redundant
+        y = x1[x1**2 + x2**2 &lt; 1]
         pi_est = 4 * len(y) / n
         return pi_est
 
@@ -183,8 +179,8 @@ body {
         x = sobol.random(n) # generate Quasi-Monte Carlo random numbers
         x1 = x[:,0]
         x2 = x[:,1]
-        #y = x1[np.sqrt(x1**2 + x2**2)<1] # square root is redundant
-        y = x1[x1**2 + x2**2 < 1] 
+        #y = x1[np.sqrt(x1**2 + x2**2)&lt;1] # square root is redundant
+        y = x1[x1**2 + x2**2 &lt; 1] 
         pi_est = 4 * len(y) / (n)
         return pi_est
 
@@ -331,7 +327,7 @@ body {
   def qmc_pi_antithetic_control(n):
 
       sobol = qmc.Sobol(d=1, scramble=True)
-      # We are actually using half the number of samples we typically would: 2^n --> 2^(n-1)
+      # We are actually using half the number of samples we typically would: 2^n --&gt; 2^(n-1)
       x = sobol.random(n // 2).flatten()
       x_bar = 1 - x
 
@@ -384,7 +380,7 @@ body {
           h_mean = np.mean(h)
           cov_fh = np.mean((f - f_mean) * (h - h_mean))
           var_h = np.mean((h - h_mean)**2)
-          beta = cov_fh / var_h if var_h > 0 else 0
+          beta = cov_fh / var_h if var_h &gt; 0 else 0
           
           f_cv = f - beta * (h - Eh)
           f_cv_avg = 0.5 * (f_cv[:n//2] + f_cv[n//2:])
@@ -402,26 +398,8 @@ body {
   </code></pre>           
 
   Not bad, just run the script for a second or two and we have our 10-digit estimate of \(\pi\)!
-  Have a great \(\pi\) day everyone!
-
-
-
-
-
-  
-
-
-
-
-
-
-
- 
-
-
-
-
-
-</div>
-<script>hljs.highlightAll();</script>
+  Have a great \(\pi\) day everyone!</article>
+  </main>
+  <footer class="site-footer"><span>ANDREW LIZARRAGA / PERSONAL ARCHIVE</span><span>SECTION 04 // END OF RECORD</span></footer>
 </body>
+</html>

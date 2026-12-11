@@ -1,552 +1,160 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-
-<title>
-    Research
-</title>
-
-<style>
-
-body {
-    font-family: 'Verdana', sans-serif;
-    background-image:linear-gradient(rgba(255, 255, 255, 0.778), rgba(255, 156, 57, 0.382));
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-} 
-
-body.card-zoomed {
-    overflow: hidden;
-}
-
-.zoom-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 200%;
-    height: 200%;
-    background-color: rgba(0, 0, 0, 0.7);
-    z-index: 999;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-    cursor: pointer;
-}
-
-.zoom-overlay.visible {
-    opacity: 1;
-    visibility: visible;
-}
-
-.holo-card {
-    position: relative;
-    /*max-width: 400px;*/  /* Removed from here to let inline style control */
-    /*max-height: 400px;*/ /* Removed from here to let inline style control */
-    border-radius: 10px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    perspective: 1000px;
-    transform-style: preserve-3d;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    background: #5c1bd5;
-    cursor: pointer;
-    transform-origin: center center;
-}
-
-.holo-card::before {
-    content: '';
-    position: absolute;
-    inset: -100%;
-    width: 300%;
-    height: 300%;
-    background: linear-gradient(
-        115deg,
-        transparent 0%,
-        rgba(255, 0, 150, 0.4) 30%,
-        rgba(0, 255, 255, 0.4) 45%,
-        rgba(255, 255, 0, 0.4) 60%,
-        rgba(0, 150, 255, 0.4) 75%,
-        transparent 100%
-    );
-    transition: transform 0.45s ease;
-    pointer-events: none;
-    mix-blend-mode: color-dodge;
-}
-
-.holo-card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        125deg,
-        rgba(255, 255, 255, 0.3) 0%,
-        rgba(255, 255, 255, 0.1) 50%,
-        transparent 100%
-    );
-    transition: opacity 0.3s ease;
-    mix-blend-mode: overlay;
-    opacity: 0;
-}
-
-.holo-card:hover::after {
-    opacity: 1;
-}
-
-.holo-card img,
-.holo-card video {
-    position: relative;
-    z-index: 2;
-    width: 95%;
-    height: auto;
-    border-radius: 5px;
-    filter: contrast(1.1) saturate(1.2);
-    display: block;
-}
-
-.holo-shine {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(255, 255, 255, 0.3) 30%,
-        rgba(255, 255, 255, 0.5) 50%,
-        rgba(255, 255, 255, 0.3) 70%,
-        transparent 100%
-    );
-    z-index: 3;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-    mix-blend-mode: overlay;
-    filter: blur(10px);
-}
-
-.holo-card:hover .holo-shine {
-    opacity: 1;
-}
-
-</style>
-
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const cards = document.querySelectorAll('.holo-card');
-        let currentZoomedCard = null;
-        let overlay = null;
-
-        overlay = document.createElement('div');
-        overlay.className = 'zoom-overlay';
-        document.body.appendChild(overlay);
-
-        overlay.addEventListener('click', () => {
-            if (currentZoomedCard) {
-                unzoomCard(currentZoomedCard);
-            }
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && currentZoomedCard) {
-                unzoomCard(currentZoomedCard);
-            }
-        });
-
-        cards.forEach((card) => {
-            // Your original holographic effect handlers, now modified to support zoomed state
-            const handleMove = (e) => {
-                // Always get the current rect, whether zoomed or not
-                const rect = card.getBoundingClientRect();
-
-                const mouseX = e.clientX - rect.left;
-                const mouseY = e.clientY - rect.top;
-
-                const rotateY = ((mouseX / rect.width) - 0.5) * 20; // Original rotation factor
-                const rotateX = ((mouseY / rect.height) - 0.5) * -20; // Original rotation factor
-
-                const shine = card.querySelector('.holo-shine');
-                const moveX = ((mouseX / rect.width) * 100) - 50;
-                const moveY = ((mouseY / rect.height) * 100) - 50;
-
-                if (card.classList.contains('zoomed')) {
-                    // When zoomed, combine the centering transform with the interactive rotation
-                    card.style.transform = `
-                        translate(-50%, -50%)
-                        perspective(1000px)
-                        rotateY(${rotateY}deg)
-                        rotateX(${rotateX}deg)
-                    `;
-                    // Ensure shine and ::after are visible when mouse is over zoomed card
-                    if (shine) {
-                        shine.style.opacity = '1';
-                        shine.style.transform = `translateX(${moveX}%) translateY(${moveY}%)`;
-                    }
-                    card.style.setProperty('--after-opacity', '1'); // Set custom property for ::after opacity
-                } else {
-                    // Original hover effect for unzoomed cards
-                    card.style.transform = `
-                        perspective(1000px)
-                        rotateY(${rotateY}deg)
-                        rotateX(${rotateX}deg)
-                        scale3d(1.02, 1.02, 1.02) /* Slight scale on hover for unzoomed */
-                    `;
-                    if (shine) shine.style.transform = `translateX(${moveX}%) translateY(${moveY}%)`;
-                    card.style.setProperty('--after-opacity', '1');
-                }
-            };
-
-            const handleLeave = () => {
-                const shine = card.querySelector('.holo-shine');
-                if (card.classList.contains('zoomed')) {
-                    // When zoomed, reset rotation but keep centering transform
-                    card.style.transform = 'translate(-50%, -50%) perspective(1000px) rotateY(0deg) rotateX(0deg)';
-                    // Hide shine and ::after when mouse leaves zoomed card
-                    if (shine) {
-                        shine.style.opacity = '0';
-                        shine.style.transform = 'none';
-                    }
-                    card.style.setProperty('--after-opacity', '0');
-                } else {
-                    // Original leave effect for unzoomed cards
-                    card.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) scale3d(1, 1, 1)';
-                    if (shine) shine.style.transform = 'none';
-                    card.style.setProperty('--after-opacity', '0');
-                }
-            };
-
-            // Add the holo-shine element to each card if not already present
-            let shineElement = card.querySelector('.holo-shine');
-            if (!shineElement) {
-                shineElement = document.createElement('div');
-                shineElement.className = 'holo-shine';
-                card.appendChild(shineElement);
-            }
-
-            // Create a custom CSS property for ::after opacity, which JS can control
-            // This is because ::after cannot be directly styled by JS
-            card.style.setProperty('--after-opacity', '0');
-            const style = document.createElement('style');
-            style.textContent = `
-                .holo-card.zoomed::after,
-                .holo-card:hover::after {
-                    opacity: var(--after-opacity);
-                }
-            `;
-            card.appendChild(style); // Append style to card to make it specific
-
-            card.addEventListener('mousemove', handleMove);
-            card.addEventListener('mouseleave', handleLeave);
-
-
-            card.addEventListener('click', (e) => {
-                // Prevent click from bubbling to the overlay *if* it's the current zoomed card
-                // or if it's not zoomed yet and we're about to zoom it.
-                if (!card.classList.contains('zoomed') || currentZoomedCard === card) {
-                    e.stopPropagation();
-                }
-
-                if (currentZoomedCard === card) {
-                    unzoomCard(card);
-                } else {
-                    if (currentZoomedCard) {
-                        unzoomCard(currentZoomedCard);
-                    }
-                    zoomCard(card);
-                }
-            });
-        });
-
-        function zoomCard(card) {
-            if (currentZoomedCard) {
-                unzoomCard(currentZoomedCard);
-            }
-
-            const rect = card.getBoundingClientRect();
-            // Store original properties for unzooming
-            card.originalProps = {
-                top: rect.top,
-                left: rect.left,
-                width: rect.width,
-                height: rect.height,
-                // Capture current transform, which might include hover rotation/scale
-                transform: card.style.transform || 'perspective(1000px) rotateY(0deg) rotateX(0deg) scale3d(1, 1, 1)',
-                zIndex: card.style.zIndex || '',
-                position: card.style.position || ''
-            };
-
-            // Calculate target dimensions for the zoomed card
-            const screenPadding = 60; // Pixels padding from screen edges
-            const maxAllowedWidth = window.innerWidth - screenPadding * 2;
-            const maxAllowedHeight = window.innerHeight - screenPadding * 2;
-
-            // Target size: Zoom factor around 1.8-2.5x, up to 80% of viewport, max 800px width.
-            // Adjust these values for your desired zoom level.
-            let targetWidth = Math.min(rect.width * 2, maxAllowedWidth, 800);
-            let targetHeight = (rect.height / rect.width) * targetWidth; // Maintain aspect ratio
-
-            // Adjust if target height exceeds screen height
-            if (targetHeight > maxAllowedHeight) {
-                targetHeight = maxAllowedHeight;
-                targetWidth = (rect.width / rect.height) * targetHeight;
-            }
-
-            // Apply initial fixed positioning matching its current screen position, without transition
-            card.style.transition = 'none';
-            card.style.position = 'fixed';
-            card.style.top = `${rect.top}px`;
-            card.style.left = `${rect.left}px`;
-            card.style.width = `${rect.width}px`;
-            card.style.height = `${rect.height}px`;
-            card.style.zIndex = '1000'; // Bring to front
-
-            // Force reflow to apply initial fixed position without transition
-            // eslint-disable-next-line no-unused-expressions
-            card.offsetWidth;
-
-            // Now apply the transition and target properties for zooming
-            // Include transform, top, left, width, height for smooth animation
-            card.style.transition = 'transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), ' +
-                                   'top 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), ' +
-                                   'left 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), ' +
-                                   'width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), ' +
-                                   'height 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-
-            card.style.top = '50%';
-            card.style.left = '50%';
-            card.style.width = `${targetWidth}px`;
-            card.style.height = `${targetHeight}px`;
-            // Keep base perspective and no initial rotation, as mousemove will handle it
-            card.style.transform = `translate(-50%, -50%) perspective(1000px) rotateY(0deg) rotateX(0deg)`;
-
-            card.classList.add('zoomed');
-            document.body.classList.add('card-zoomed');
-            overlay.classList.add('visible');
-            currentZoomedCard = card;
-
-            // Immediately set ::after and holo-shine to visible based on the --after-opacity custom property
-            // and their default hover state (which is now combined with the zoomed state logic)
-            const shineElement = card.querySelector('.holo-shine');
-            if (shineElement) shineElement.style.opacity = '1';
-            card.style.setProperty('--after-opacity', '1');
-
-            // Play video if it exists
-            const videoElement = card.querySelector('video');
-            if (videoElement) {
-                videoElement.play();
-            }
-        }
-
-        function unzoomCard(card) {
-            if (!card || !card.originalProps) return;
-
-            card.classList.remove('zoomed');
-            document.body.classList.remove('card-zoomed');
-            overlay.classList.remove('visible');
-
-            // Set transition for returning animation
-            card.style.transition = 'transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), ' +
-                                   'top 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), ' +
-                                   'left 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), ' +
-                                   'width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), ' +
-                                   'height 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-
-            // Restore original properties
-            card.style.top = `${card.originalProps.top}px`;
-            card.style.left = `${card.originalProps.left}px`;
-            card.style.width = `${card.originalProps.width}px`;
-            card.style.height = `${card.originalProps.height}px`;
-            // Restore initial, non-hovered transform state.
-            card.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) scale3d(1, 1, 1)';
-            card.style.zIndex = card.originalProps.zIndex;
-
-            // Stop video if it exists
-            const videoElement = card.querySelector('video');
-            if (videoElement) {
-                videoElement.pause();
-            }
-
-            // Clean up after the transition completes
-            card.addEventListener('transitionend', function handler() {
-                card.removeEventListener('transitionend', handler);
-
-                // Reset inline styles that were applied for fixed positioning
-                card.style.position = card.originalProps.position;
-                card.style.top = '';
-                card.style.left = '';
-                card.style.width = '';
-                card.style.height = '';
-                card.style.zIndex = '';
-                card.style.transition = ''; // Reset transition to allow default CSS
-
-                // Ensure hover effects are reset for unzoomed state
-                const shineElement = card.querySelector('.holo-shine');
-                if (shineElement) {
-                    shineElement.style.opacity = '0'; // Default hidden unless hovered
-                    shineElement.style.transform = '';
-                }
-                card.style.setProperty('--after-opacity', '0'); // Default hidden unless hovered
-            }, { once: true });
-
-            currentZoomedCard = null;
-        }
-    });
-</script>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Research | Andrew Lizarraga</title>
+  <link rel="stylesheet" href="./style.css">
+  
+  
+</head>
 <body>
-
-    <h5>
-        <a style="color:#6f5a96" href="./index.html"      > Home</a> | 
-        <a style="color:#6f5a96" href="./01-research.html"> Research</a> |
-        <a style="color:#6f5a96" href="./02-teaching.html"> Teaching</a> |
-        <a style="color:#6f5a96" href="./03-puzzles.html" > Puzzles</a> |
-        <a style="color:#6f5a96" href="./04-blog.html" > Blog</a> |
-    </h5>
-
-    <h2>
-        Recent Preprints and Publications
-    </h2>
-
-
-    <!-- <table border="1"> -->
-<table border="1"; style="max-width: 870px; ">
-    <tr>
-        <th>Paper</th>
-        <th>Link</th>
-        <th>Code</th>
-    </tr>
-
-    <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-->
-    <tr>
-        <td>Multi-Modal Masked Autoencoders for Learning Image-Spectrum Associations for Galaxy Evolution and Cosmology</td>
-        <td><a style="color:#6f5a96" href="https://arxiv.org/abs/2510.22527">arXiv</a></td>
-        <td><a style="color:#6f5a96" href="https://astrodatalab.github.io/himes_2025/">code</a></td>
-    </tr>
-    <tr>
-        <td><img src="../imgs/mmae1.png" width="400"></td>
-        <td><div class="holo-card" style="max-width: 700px; max-height: 400px;"><img src="../imgs/mmae2.png" alt="Galax1"></div></td>
-        <td></td>
-    </tr>
-
-    <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-->
-    <tr>
-        <td>Understanding Galaxy Morphology Evolution Through Cosmic Time via Redshift Conditioned Diffusion Models</td>
-        <td><a style="color:#6f5a96" href="https://arxiv.org/abs/2411.18440">arXiv</a></td>
-        <td><a style="color:#6f5a96" href="https://github.com/astrodatalab/lizarraga_2024">code</a></td>
-    </tr>
-    <tr>
-        <td><img src="../imgs/galax1.png" width="400"><img src="../imgs/galax1.2.png" width="400"><img src="../imgs/galax1.3.png" width="400"></td>
-        <td><div class="holo-card"><img src="../imgs/galax2.png" alt="Galax1"></div></td>
-        <td></td>
-    </tr>
-    <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-->
-    <tr>
-        <td>Latent Adaptive Planner for Dynamic Manipulation</td>
-        <td><a style="color:#6f5a96" href="https://proceedings.mlr.press/v305/noh25a.html">CoRL</a></td>
-        <td>NA</a></td>
-    </tr>
-    <tr>
-        <td><img src="../imgs/robot1.png" width="400"></td>
-        <td><div class="holo-card" style="max-width: 700px; max-height: 400px;">
-            <video width="600" autoplay playsinline loop>
-                <source src="imgs/robo_policy.mp4" type="video/mp4">
-            </video>
-        </div></td>
-        <td></td>
-    </tr>
-    <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-->
-    <tr>
-        <td>Better Prompt Compression Without Multi-Layer Perceptrons</td>
-        <td><a style="color:#6f5a96" href="https://openreview.net/pdf?id=70Tw1jmM0s">NeurIPS</a></td>
-        <td><a style="color:#6f5a96" href="https://github.com/ehonig/Prompt-Compression-AFM-Workshop">code</a></td>
-    </tr>
-    <tr>
-        <td><img src="../imgs/better1.png" width="400"></td>
-        <td><div class="holo-card" style="max-width: 400px; max-height: 175px;"><img src="../imgs/better2.png" alt="better"></div></td>
-        <td></td>
-    </tr>
-    <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-->
-    <tr>
-        <td>Latent Plan Transformer for Trajectory Abstraction: Planning as Latent Space Inference</td>
-        <td><a style="color:#6f5a96" href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/df22a19686a558e74f038e6277a51f68-Abstract-Conference.html">NeurIPS</a></td>
-        <td><a style="color:#6f5a96" href="https://github.com/mingluzhao/Latent-Plan-Transformer/tree/main">code</a></td>
-    </tr>
-    <tr>
-        <td><div class="holo-card" style="max-width: 400px; max-height: 225px;"><img src="../imgs/latent_plan.png" alt="latent_plane"></div></td>
-        <td><img src="../imgs/latent_plan2.png" width="400"></td>
-        <td></td>
-    </tr>
-    <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-->
-    <tr>
-        <td>Differentiable VQ-VAE's for Robust White Matter Streamline Encodings</td>
-        <td><a style="color:#6f5a96" href="https://ieeexplore.ieee.org/document/10635543">ISBI</a></td>
-        <td><a style="color:#6f5a96" href="https://github.com/drewrl3v/diff-vq-vae">code</a></td>
-    </tr>
-    <tr>
-        <td><div class="holo-card" style="max-width: 400px; max-height: 250px;"><img src="../imgs/origin_vs_recon_all.png" alt="og_vvs_recon"></div></td>
-        <td><img src="../imgs/Perturb_MCP_2.png" width="400"></td>
-        <td></td>
-    </tr>
-    <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-->
-    <tr>
-        <td>Unlocking the Potential of Text-to-Image Diffusion with PAC-Bayesian Theory</td>
-        <td><a style="color:#6f5a96" href="https://arxiv.org/abs/2411.17472">arXiv</a></td>
-        <td>NA</td>
-    </tr>
-    <tr>
-        <td><img src="../imgs/pac1.png" width="400"></td>
-        <td><div class="holo-card" style="max-width: 400px; max-height: 300px;"><img src="../imgs/pac2.png" alt="pac2"></div></td>
-        <td></td>
-    </tr>
-    <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-->
-    <tr>
-        <td>Improved BOLD Detection With Sliced Inverse Regression</td>
-        <td><a style="color:#6f5a96" href="https://www.biorxiv.org/content/10.1101/2024.02.21.581434v1.abstract">bioRxiv</a></td>
-        <td><a style="color:#6f5a96" href="https://github.com/drewrl3v/fmri-sir">code</a></td>
-    </tr>
-    <tr>
-        <td><img src="../imgs/glm_fdr.png" width="400"></td>
-        <td><div class="holo-card" style="max-width: 400px; max-height: 190px;"><img src="../imgs/sir_fdr.png" alt="sir_fdr"></div></td>
-        <td></td>
-    </tr>
-    <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-->
-    <tr>
-        <td>StreamNet: A WAE for White Matter Streamline Analysis</td>
-        <td><a style="color:#6f5a96" href="https://proceedings.mlr.press/v194/lizarraga22a.html">PMLR - GeoMedIA</a></td>
-        <td>NA</td>
-    </tr>
-    <tr>
-        <td><img src="../imgs/streamnet_bundles.png" width="400"></td>
-        <td><div class="holo-card" style="max-width: 400px; max-height: 200px;"><img src="../imgs/streamnet_whole.png" alt="bundle_whole"></div></td>
-        <td></td>
-    </tr>
-    <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-->
-    <tr>
-        <td>Alignment of Tractography Streamlines Using Deformation Transfer via Parallel Transport</td>
-        <td><a style="color:#6f5a96" href="https://link.springer.com/chapter/10.1007/978-3-030-87615-9_9">MICCAI - CDMRI</a></td>
-        <td><a style="color:#6f5a96" href="https://github.com/drewrl3v/Streamline-Registration-via-Parallel-Transport">code</a></td>
-    </tr>
-    <tr>
-        <td><div class="holo-card" style="max-width: 400px; max-height: 250px;"><img src="../imgs/align_par.png" alt="align_par"></div></td>
-        <td><img src="../imgs/align_reg.png" width="400"></td>
-        <td></td>
-    </tr>
-    <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-->
-    <tr>
-        <td>SrvfNet: A Generative Network for Unsupervised Multiple Diffeomorphic Functional Alignment</td>
-        <td><a style="color:#6f5a96" href="https://ieeexplore.ieee.org/document/9522855">CVPR - DiffCVML</a></td>
-        <td>NA</td>
-    </tr>
-    <tr>
-        <td><div class="holo-card" style="max-width: 400px; max-height: 225px;"><img src="../imgs/warp_bump.png" alt="warp_bump"></div></td>
-        <td><img src="../imgs/warp_bundle.png" width="400"></td>
-        <td></td>
-    </tr>
-
-</table>
-
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="./index.html"><span class="mark" aria-hidden="true">AL</span><span>ANDREW LIZARRAGA<small>PERSONAL ARCHIVE / UCLA</small></span></a>
+      <div class="header-code" aria-hidden="true"><span class="signal"></span> PERSONAL SITE <span class="stripe"></span></div>
+    </div>
+    <nav class="navigation" aria-label="Main navigation">
+      <a href="./index.html"><span class="nav-number">00</span>Home</a>
+      <a href="./01-research.html" aria-current="page"><span class="nav-number">01</span>Research</a>
+      <a href="./02-teaching.html"><span class="nav-number">02</span>Teaching</a>
+      <a href="./03-puzzles.html"><span class="nav-number">03</span>Puzzles</a>
+      <a href="./04-blog.html"><span class="nav-number">04</span>Blog</a>
+    </nav>
+  </header>
+  <main id="main" class="workspace">
+    <header class="page-heading">
+      <p class="eyebrow"><span>FILE 01</span> / RESEARCH</p>
+      <h1>Recent preprints and publications</h1>
+      <div class="heading-rule" aria-hidden="true"><span></span></div>
+    </header>
+    <div class="archive-meta">11 RECORDS <span> / </span> SELECT A FIGURE TO VIEW FULL SIZE</div>
+    <article class="panel publication">
+      <div class="publication-header">
+        <span class="record-id">REC / 01</span>
+        <h2>Multi-Modal Masked Autoencoders for Learning Image-Spectrum Associations for Galaxy Evolution and Cosmology</h2>
+        <div class="actions"><a class="action" href="https://arxiv.org/abs/2510.22527">arXiv <span aria-hidden="true">↗</span></a> <a class="action" href="https://astrodatalab.github.io/himes_2025/">code <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="media-grid">
+          <a class="media-frame" href="./imgs/mmae1.png" aria-label="Open Multi-Modal Masked Autoencoders for Learning Image-Spectrum Associations for Galaxy Evolution and Cosmology — figure 1"><img src="./imgs/mmae1.png" alt="Multi-Modal Masked Autoencoders for Learning Image-Spectrum Associations for Galaxy Evolution and Cosmology — figure 1" loading="lazy"></a>
+          <a class="media-frame" href="./imgs/mmae2.png" aria-label="Open Multi-Modal Masked Autoencoders for Learning Image-Spectrum Associations for Galaxy Evolution and Cosmology — figure 2"><img src="./imgs/mmae2.png" alt="Multi-Modal Masked Autoencoders for Learning Image-Spectrum Associations for Galaxy Evolution and Cosmology — figure 2" loading="lazy"></a>
+      </div>
+    </article>
+    <article class="panel publication">
+      <div class="publication-header">
+        <span class="record-id">REC / 02</span>
+        <h2>Understanding Galaxy Morphology Evolution Through Cosmic Time via Redshift Conditioned Diffusion Models</h2>
+        <div class="actions"><a class="action" href="https://arxiv.org/abs/2411.18440">arXiv <span aria-hidden="true">↗</span></a> <a class="action" href="https://github.com/astrodatalab/lizarraga_2024">code <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="media-grid">
+          <a class="media-frame" href="./imgs/galax1.png" aria-label="Open Understanding Galaxy Morphology Evolution Through Cosmic Time via Redshift Conditioned Diffusion Models — figure 1"><img src="./imgs/galax1.png" alt="Understanding Galaxy Morphology Evolution Through Cosmic Time via Redshift Conditioned Diffusion Models — figure 1" loading="lazy"></a>
+          <a class="media-frame" href="./imgs/galax1.2.png" aria-label="Open Understanding Galaxy Morphology Evolution Through Cosmic Time via Redshift Conditioned Diffusion Models — figure 2"><img src="./imgs/galax1.2.png" alt="Understanding Galaxy Morphology Evolution Through Cosmic Time via Redshift Conditioned Diffusion Models — figure 2" loading="lazy"></a>
+          <a class="media-frame" href="./imgs/galax1.3.png" aria-label="Open Understanding Galaxy Morphology Evolution Through Cosmic Time via Redshift Conditioned Diffusion Models — figure 3"><img src="./imgs/galax1.3.png" alt="Understanding Galaxy Morphology Evolution Through Cosmic Time via Redshift Conditioned Diffusion Models — figure 3" loading="lazy"></a>
+          <a class="media-frame" href="./imgs/galax2.png" aria-label="Open Understanding Galaxy Morphology Evolution Through Cosmic Time via Redshift Conditioned Diffusion Models — figure 4"><img src="./imgs/galax2.png" alt="Understanding Galaxy Morphology Evolution Through Cosmic Time via Redshift Conditioned Diffusion Models — figure 4" loading="lazy"></a>
+      </div>
+    </article>
+    <article class="panel publication">
+      <div class="publication-header">
+        <span class="record-id">REC / 03</span>
+        <h2>Latent Adaptive Planner for Dynamic Manipulation</h2>
+        <div class="actions"><a class="action" href="https://proceedings.mlr.press/v305/noh25a.html">CoRL <span aria-hidden="true">↗</span></a> <span class="muted meta">Code: N/A</span></div>
+      </div>
+      <div class="media-grid">
+          <a class="media-frame" href="./imgs/robot1.png" aria-label="Open Latent Adaptive Planner for Dynamic Manipulation — figure 1"><img src="./imgs/robot1.png" alt="Latent Adaptive Planner for Dynamic Manipulation — figure 1" loading="lazy"></a>
+          <div class="media-frame"><video controls muted playsinline loop preload="metadata" aria-label="Dynamic manipulation demonstration"><source src="imgs/robo_policy.mp4" type="video/mp4"></video></div>
+      </div>
+    </article>
+    <article class="panel publication">
+      <div class="publication-header">
+        <span class="record-id">REC / 04</span>
+        <h2>Better Prompt Compression Without Multi-Layer Perceptrons</h2>
+        <div class="actions"><a class="action" href="https://openreview.net/pdf?id=70Tw1jmM0s">NeurIPS <span aria-hidden="true">↗</span></a> <a class="action" href="https://github.com/ehonig/Prompt-Compression-AFM-Workshop">code <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="media-grid">
+          <a class="media-frame" href="./imgs/better1.png" aria-label="Open Better Prompt Compression Without Multi-Layer Perceptrons — figure 1"><img src="./imgs/better1.png" alt="Better Prompt Compression Without Multi-Layer Perceptrons — figure 1" loading="lazy"></a>
+          <a class="media-frame" href="./imgs/better2.png" aria-label="Open Better Prompt Compression Without Multi-Layer Perceptrons — figure 2"><img src="./imgs/better2.png" alt="Better Prompt Compression Without Multi-Layer Perceptrons — figure 2" loading="lazy"></a>
+      </div>
+    </article>
+    <article class="panel publication">
+      <div class="publication-header">
+        <span class="record-id">REC / 05</span>
+        <h2>Latent Plan Transformer for Trajectory Abstraction: Planning as Latent Space Inference</h2>
+        <div class="actions"><a class="action" href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/df22a19686a558e74f038e6277a51f68-Abstract-Conference.html">NeurIPS <span aria-hidden="true">↗</span></a> <a class="action" href="https://github.com/mingluzhao/Latent-Plan-Transformer/tree/main">code <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="media-grid">
+          <a class="media-frame" href="./imgs/latent_plan.png" aria-label="Open Latent Plan Transformer for Trajectory Abstraction: Planning as Latent Space Inference — figure 1"><img src="./imgs/latent_plan.png" alt="Latent Plan Transformer for Trajectory Abstraction: Planning as Latent Space Inference — figure 1" loading="lazy"></a>
+          <a class="media-frame" href="./imgs/latent_plan2.png" aria-label="Open Latent Plan Transformer for Trajectory Abstraction: Planning as Latent Space Inference — figure 2"><img src="./imgs/latent_plan2.png" alt="Latent Plan Transformer for Trajectory Abstraction: Planning as Latent Space Inference — figure 2" loading="lazy"></a>
+      </div>
+    </article>
+    <article class="panel publication">
+      <div class="publication-header">
+        <span class="record-id">REC / 06</span>
+        <h2>Differentiable VQ-VAE&#x27;s for Robust White Matter Streamline Encodings</h2>
+        <div class="actions"><a class="action" href="https://ieeexplore.ieee.org/document/10635543">ISBI <span aria-hidden="true">↗</span></a> <a class="action" href="https://github.com/drewrl3v/diff-vq-vae">code <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="media-grid">
+          <a class="media-frame" href="./imgs/origin_vs_recon_all.png" aria-label="Open Differentiable VQ-VAE&#x27;s for Robust White Matter Streamline Encodings — figure 1"><img src="./imgs/origin_vs_recon_all.png" alt="Differentiable VQ-VAE&#x27;s for Robust White Matter Streamline Encodings — figure 1" loading="lazy"></a>
+          <a class="media-frame" href="./imgs/Perturb_MCP_2.png" aria-label="Open Differentiable VQ-VAE&#x27;s for Robust White Matter Streamline Encodings — figure 2"><img src="./imgs/Perturb_MCP_2.png" alt="Differentiable VQ-VAE&#x27;s for Robust White Matter Streamline Encodings — figure 2" loading="lazy"></a>
+      </div>
+    </article>
+    <article class="panel publication">
+      <div class="publication-header">
+        <span class="record-id">REC / 07</span>
+        <h2>Unlocking the Potential of Text-to-Image Diffusion with PAC-Bayesian Theory</h2>
+        <div class="actions"><a class="action" href="https://arxiv.org/abs/2411.17472">arXiv <span aria-hidden="true">↗</span></a> <span class="muted meta">Code: N/A</span></div>
+      </div>
+      <div class="media-grid">
+          <a class="media-frame" href="./imgs/pac1.png" aria-label="Open Unlocking the Potential of Text-to-Image Diffusion with PAC-Bayesian Theory — figure 1"><img src="./imgs/pac1.png" alt="Unlocking the Potential of Text-to-Image Diffusion with PAC-Bayesian Theory — figure 1" loading="lazy"></a>
+          <a class="media-frame" href="./imgs/pac2.png" aria-label="Open Unlocking the Potential of Text-to-Image Diffusion with PAC-Bayesian Theory — figure 2"><img src="./imgs/pac2.png" alt="Unlocking the Potential of Text-to-Image Diffusion with PAC-Bayesian Theory — figure 2" loading="lazy"></a>
+      </div>
+    </article>
+    <article class="panel publication">
+      <div class="publication-header">
+        <span class="record-id">REC / 08</span>
+        <h2>Improved BOLD Detection With Sliced Inverse Regression</h2>
+        <div class="actions"><a class="action" href="https://www.biorxiv.org/content/10.1101/2024.02.21.581434v1.abstract">bioRxiv <span aria-hidden="true">↗</span></a> <a class="action" href="https://github.com/drewrl3v/fmri-sir">code <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="media-grid">
+          <a class="media-frame" href="./imgs/glm_fdr.png" aria-label="Open Improved BOLD Detection With Sliced Inverse Regression — figure 1"><img src="./imgs/glm_fdr.png" alt="Improved BOLD Detection With Sliced Inverse Regression — figure 1" loading="lazy"></a>
+          <a class="media-frame" href="./imgs/sir_fdr.png" aria-label="Open Improved BOLD Detection With Sliced Inverse Regression — figure 2"><img src="./imgs/sir_fdr.png" alt="Improved BOLD Detection With Sliced Inverse Regression — figure 2" loading="lazy"></a>
+      </div>
+    </article>
+    <article class="panel publication">
+      <div class="publication-header">
+        <span class="record-id">REC / 09</span>
+        <h2>StreamNet: A WAE for White Matter Streamline Analysis</h2>
+        <div class="actions"><a class="action" href="https://proceedings.mlr.press/v194/lizarraga22a.html">PMLR - GeoMedIA <span aria-hidden="true">↗</span></a> <span class="muted meta">Code: N/A</span></div>
+      </div>
+      <div class="media-grid">
+          <a class="media-frame" href="./imgs/streamnet_bundles.png" aria-label="Open StreamNet: A WAE for White Matter Streamline Analysis — figure 1"><img src="./imgs/streamnet_bundles.png" alt="StreamNet: A WAE for White Matter Streamline Analysis — figure 1" loading="lazy"></a>
+          <a class="media-frame" href="./imgs/streamnet_whole.png" aria-label="Open StreamNet: A WAE for White Matter Streamline Analysis — figure 2"><img src="./imgs/streamnet_whole.png" alt="StreamNet: A WAE for White Matter Streamline Analysis — figure 2" loading="lazy"></a>
+      </div>
+    </article>
+    <article class="panel publication">
+      <div class="publication-header">
+        <span class="record-id">REC / 10</span>
+        <h2>Alignment of Tractography Streamlines Using Deformation Transfer via Parallel Transport</h2>
+        <div class="actions"><a class="action" href="https://link.springer.com/chapter/10.1007/978-3-030-87615-9_9">MICCAI - CDMRI <span aria-hidden="true">↗</span></a> <a class="action" href="https://github.com/drewrl3v/Streamline-Registration-via-Parallel-Transport">code <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="media-grid">
+          <a class="media-frame" href="./imgs/align_par.png" aria-label="Open Alignment of Tractography Streamlines Using Deformation Transfer via Parallel Transport — figure 1"><img src="./imgs/align_par.png" alt="Alignment of Tractography Streamlines Using Deformation Transfer via Parallel Transport — figure 1" loading="lazy"></a>
+          <a class="media-frame" href="./imgs/align_reg.png" aria-label="Open Alignment of Tractography Streamlines Using Deformation Transfer via Parallel Transport — figure 2"><img src="./imgs/align_reg.png" alt="Alignment of Tractography Streamlines Using Deformation Transfer via Parallel Transport — figure 2" loading="lazy"></a>
+      </div>
+    </article>
+    <article class="panel publication">
+      <div class="publication-header">
+        <span class="record-id">REC / 11</span>
+        <h2>SrvfNet: A Generative Network for Unsupervised Multiple Diffeomorphic Functional Alignment</h2>
+        <div class="actions"><a class="action" href="https://ieeexplore.ieee.org/document/9522855">CVPR - DiffCVML <span aria-hidden="true">↗</span></a> <span class="muted meta">Code: N/A</span></div>
+      </div>
+      <div class="media-grid">
+          <a class="media-frame" href="./imgs/warp_bump.png" aria-label="Open SrvfNet: A Generative Network for Unsupervised Multiple Diffeomorphic Functional Alignment — figure 1"><img src="./imgs/warp_bump.png" alt="SrvfNet: A Generative Network for Unsupervised Multiple Diffeomorphic Functional Alignment — figure 1" loading="lazy"></a>
+          <a class="media-frame" href="./imgs/warp_bundle.png" aria-label="Open SrvfNet: A Generative Network for Unsupervised Multiple Diffeomorphic Functional Alignment — figure 2"><img src="./imgs/warp_bundle.png" alt="SrvfNet: A Generative Network for Unsupervised Multiple Diffeomorphic Functional Alignment — figure 2" loading="lazy"></a>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer"><span>ANDREW LIZARRAGA / PERSONAL ARCHIVE</span><span>SECTION 01 // END OF RECORD</span></footer>
 </body>
+</html>
